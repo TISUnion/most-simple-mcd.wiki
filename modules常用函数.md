@@ -13,7 +13,7 @@ func GetConfVal(confKey string) string {}
 func RegisterConfig(confKey, ConfVal, description string, level int, IsAlterable bool) {}
 ```
 
-##### 数据库
+#### 数据库
 
 - 设置一组键值对
 ```golang
@@ -30,13 +30,13 @@ func SetWiteTTLFromDatabase(key string, value string, t time.Duration) {}
 func GetFromDatabase(key string) string {}
 ```
 
-##### id生成
+#### id生成
 - 生成全局唯一id
 ```golang
 func GetIncreateId() int {}
 ```
 
-##### 定时任务
+#### 定时任务
 - 创建一个定时任务，interval为执行间隔，具体可以参考[CRON Expression Format](https://godoc.org/github.com/robfig/cron#hdr-CRON_Expression_Format)以及[Predefined schedules](https://godoc.org/github.com/robfig/cron#hdr-Predefined_schedules)，在constant包中[const.go](https://github.com/TISUnion/most-simple-mcd/blob/master/constant/const.go)中已经定义了一些间隔常量，可以作为参考例子；handle为定时任务执行的任务函数；isStart表示定时任务是否立即启动；**注意：有名称相同的定时任务，新创建的会覆盖旧的！**
 ```golang
 func RegisterJob(name string, interval string, handle func(), isStart bool) error {}
@@ -75,7 +75,7 @@ func (*JobContainer) StopJob(name string) {}
 func (*JobContainer) StopJobs(names ...string) {}
 ```
 
-##### 日志
+#### 日志
 - 写入默认日志,日志路径为工作区间下的logs文件夹内的default内，第一个参数为要写的日志内容；第二个参数为日志等级（可选，默认info），日志等级常量定义在[const.go](https://github.com/TISUnion/most-simple-mcd/blob/master/constant/const.go)中
 ```golang
 func WriteLogToDefault(params ...string) {}
@@ -102,7 +102,7 @@ func (*Log) SetLogLevel(level string) {}
 func (*Log) CompressLogs(path string) error {}
 ```
 
-##### 服务端管理器
+#### 服务端管理器
 - 获取服务端管理器
 ```golang
 func GetMinecraftServerContainerInstance() container.MinecraftContainer {}
@@ -161,7 +161,7 @@ func (*MinecraftServerContainer) RegisterAllServerOpenCallback(func(string)) {}
 func (*MinecraftServerContainer) RegisterAllServerSaveCallback(func(string)) {}
 ```
 
-##### 服务端实例
+#### 服务端实例
 从服务端管理器获取单个服务端实例后，服务端实例可以调用以下方法
 - 执行命令，传入的为完整的mc命令，**注意：最后不需要加换行**
 ```golang
