@@ -2,7 +2,7 @@
 
 **本文档只对modules包内常用的一些函数进行说明**
 
-##### 配置
+#### 配置
 - 根据配置名称获取配置值，配置说明可查看[wiki](https://github.com/TISUnion/most-simple-mcd/wiki/%E9%85%8D%E7%BD%AE%E8%AF%B4%E6%98%8E)
 ```golang
 func GetConfVal(confKey string) string {}
